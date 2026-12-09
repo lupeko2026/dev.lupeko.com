@@ -1,0 +1,40 @@
+{%- comment -%}
+  스프린트별 칸반. 데이터는 _data/wbs.yml.
+  진행 중인 스프린트의 보드는 펼친 채로, 나머지는 접힌 채로 보여준다.
+{%- endcomment -%}
+{%- assign wbs = site.data.wbs -%}
+<div class="sprint-planner">
+{%- for sprint in wbs.sprints -%}
+{%- assign st = wbs.statuses | where: "key", sprint.status | first %}
+<section class="sprint-section" aria-labelledby="{{ sprint.id }}">
+<h3 id="{{ sprint.id }}">{{ sprint.name }} <span class="sprint-period">{{ sprint.period }}</span> <span class="sprint-status sprint-status-{{ sprint.status }}">{{ st.label }}</span></h3>
+<p class="sprint-phase">{{ sprint.phase }}</p>
+<p><strong>목표</strong> {{ sprint.goal }}<br><strong>스프린트 종료 기준</strong> {{ sprint.exit }}</p>
+<details{% if sprint.status == "doing" %} open{% endif %}>
+<summary>칸반 보기 ·{% for s in wbs.statuses %}{% assign n = sprint.tasks | where: "status", s.key | size %} {{ s.label }} {{ n }}{% unless forloop.last %} /{% endunless %}{% endfor %}</summary>
+<div class="sprint-board" role="group" aria-label="{{ sprint.name }} 칸반">
+{%- for s in wbs.statuses -%}
+{%- assign cards = sprint.tasks | where: "status", s.key %}
+<section class="sprint-column sprint-column-{{ s.key }}" data-status="{{ s.key }}" aria-labelledby="{{ sprint.id }}-{{ s.key }}">
+<h4 id="{{ sprint.id }}-{{ s.key }}">{{ s.label }} <span>{{ cards | size }}</span></h4>
+{%- if cards.size == 0 %}
+<p class="sprint-empty">해당 작업 없음</p>
+{%- endif -%}
+{%- for task in cards %}
+<article class="sprint-card" id="wbs-{{ task.id | replace: '.', '-' }}">
+<p class="sprint-task-id">WBS {{ task.id }}</p>
+<h5>{{ task.title }}</h5>
+<p>{% include wbs/inline.html text=task.desc %}</p>
+<p class="sprint-acceptance"><strong>종료 조건:</strong> {% include wbs/inline.html text=task.acceptance %}</p>
+{%- if task.link %}
+<a href="{{ task.link | relative_url }}">작업 근거 <span class="sr-only">— {{ task.title }}</span><span aria-hidden="true">→</span></a>
+{%- endif %}
+</article>
+{%- endfor %}
+</section>
+{%- endfor %}
+</div>
+</details>
+</section>
+{%- endfor %}
+</div>

@@ -1,0 +1,154 @@
+// lupeko 개발 문서 — Just the Docs 위에 얹는 스타일
+
+$status-colors: (
+  todo:   (#f5f6fa, #5c5962),
+  doing:  (#e6f0ff, #1f4fbf),
+  review: (#fff4e0, #a3620a),
+  done:   (#e6f6ec, #1d7a3e),
+);
+
+// ---------- 상태 배지 ----------
+.sprint-status {
+  display: inline-block;
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  font-size: 0.75em;
+  font-weight: 600;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+@each $key, $pair in $status-colors {
+  .sprint-status-#{$key} { background: nth($pair, 1); color: nth($pair, 2); }
+}
+
+.sprint-period {
+  font-size: 0.8em;
+  font-weight: 400;
+  color: $grey-dk-000;
+}
+
+// ---------- 스프린트 섹션 ----------
+.sprint-section {
+  margin: 2rem 0;
+  padding-top: 1rem;
+  border-top: 1px solid $border-color;
+}
+.sprint-phase {
+  margin-top: 0 !important;
+  color: $grey-dk-000;
+  font-size: 0.875rem;
+}
+.sprint-section details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+
+// ---------- 칸반 보드 ----------
+.sprint-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+
+  @media (max-width: 1000px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 560px)  { grid-template-columns: 1fr; }
+}
+.sprint-column {
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: $grey-lt-000;
+  border-top: 3px solid $grey-lt-300;
+
+  h4 {
+    margin: 0 0 0.5rem !important;
+    font-size: 0.875rem !important;
+    display: flex;
+    justify-content: space-between;
+    span { color: $grey-dk-000; font-weight: 400; }
+  }
+}
+@each $key, $pair in $status-colors {
+  .sprint-column-#{$key} { border-top-color: nth($pair, 2); }
+}
+.sprint-empty {
+  color: $grey-dk-000;
+  font-size: 0.8rem;
+  margin: 0 !important;
+}
+.sprint-card {
+  background: $white;
+  border: 1px solid $border-color;
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+
+  p { margin: 0.25rem 0 !important; }
+  h5 {
+    margin: 0.1rem 0 0.25rem !important;
+    font-size: 0.875rem !important;
+    text-transform: none !important;
+    color: $body-heading-color !important;
+  }
+  > a { font-size: 0.75rem; }
+}
+.sprint-task-id {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: $grey-dk-000;
+}
+.sprint-acceptance { color: $grey-dk-100; }
+
+// ---------- 홈 ----------
+.home-hero {
+  padding: 2rem 0 1.5rem;
+  border-bottom: 1px solid $border-color;
+  margin-bottom: 1rem;
+}
+.home-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: $grey-dk-000;
+}
+.home-title {
+  font-size: 2rem !important;
+  line-height: 1.3;
+  margin: 0.5rem 0 !important;
+}
+.home-lead { max-width: 40rem; color: $grey-dk-100; }
+
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 2rem;
+  &.home-cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  &.home-cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 800px) {
+    &, &.home-cards-3, &.home-cards-2 { grid-template-columns: 1fr; }
+  }
+}
+.home-card {
+  display: block;
+  padding: 1rem;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+
+  .home-card-title { display: block; margin: 0.25rem 0; font-size: 1rem; color: $body-heading-color; }
+  .home-card-desc { display: block; font-size: 0.875rem; color: $grey-dk-100; }
+}
+a.home-card:hover {
+  border-color: $link-color;
+  text-decoration: none;
+}
+.home-card-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: $link-color;
+}

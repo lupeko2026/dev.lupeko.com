@@ -1,0 +1,18 @@
+{%- assign wbs = site.data.wbs -%}
+<div class="table-wrapper"><table class="wbs-table">
+<thead><tr><th>WBS</th><th>작업 · 산출물</th><th>스프린트</th><th>상태</th><th>종료 조건</th></tr></thead>
+<tbody>
+{%- for sprint in wbs.sprints -%}
+{%- for task in sprint.tasks -%}
+{%- assign st = wbs.statuses | where: "key", task.status | first %}
+<tr>
+<td><a href="#wbs-{{ task.id | replace: '.', '-' }}">{{ task.id }}</a></td>
+<td>{{ task.title }}</td>
+<td>{{ sprint.name }}</td>
+<td><span class="sprint-status sprint-status-{{ task.status }}">{{ st.label }}</span></td>
+<td>{% include wbs/inline.html text=task.acceptance %}</td>
+</tr>
+{%- endfor -%}
+{%- endfor %}
+</tbody>
+</table></div>

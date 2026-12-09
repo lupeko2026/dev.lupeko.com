@@ -1,0 +1,54 @@
+title: lupeko 개발 문서
+description: 창고형 약국 일반의약품(OTC 상비약)·건강기능식품 탐색·성분 비교 서비스 — 개발 문서
+url: "https://dev.lupeko.com"
+baseurl: ""
+lang: ko-KR
+
+theme: just-the-docs
+color_scheme: light
+
+search_enabled: true
+search:
+  heading_level: 3
+  previews: 2
+  button: false
+
+heading_anchors: true
+back_to_top: true
+back_to_top_text: "맨 위로"
+
+aux_links:
+  "GitHub":
+    - "https://github.com/lupeko2026/dev.lupeko.com"
+aux_links_new_tab: true
+
+footer_content: >-
+  lupeko 팀 — Find · Match · Compare · Scan 서비스 개발 문서.
+  <a href="/docs/toc.html">전체 문서</a> · <a href="/docs/devlog.html">개발 일지</a>
+
+# 개발 기간
+project_period:
+  start: "2026.12.09"
+  end: "2027.01.20"
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
+  # 개발 일지 원본은 com.lupeko/docs/jekyll.md — 매일 cron이 이 저장소의 jekyll.md를 덮어쓴다.
+  # 그래서 사이드바 순서는 파일이 아니라 여기서 지정한다.
+  - scope:
+      path: "jekyll.md"
+    values:
+      nav_order: 7
+
+exclude:
+  - CLAUDE.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .bundle/
+  - .jekyll-cache/

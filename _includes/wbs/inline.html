@@ -1,0 +1,2 @@
+{%- comment -%} 짧은 마크다운(`코드` 등)을 <p> 없이 인라인 HTML로 바꾼다. {%- endcomment -%}
+{{- include.text | markdownify | remove: '<p>' | remove: '</p>' | strip -}}

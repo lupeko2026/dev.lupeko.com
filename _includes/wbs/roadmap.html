@@ -1,0 +1,15 @@
+{%- assign wbs = site.data.wbs -%}
+<div class="table-wrapper"><table class="sprint-roadmap">
+<thead><tr><th>스프린트 · 기간</th><th>단계</th><th>목표</th><th>상태</th></tr></thead>
+<tbody>
+{%- for sprint in wbs.sprints -%}
+{%- assign st = wbs.statuses | where: "key", sprint.status | first %}
+<tr>
+<td><a href="#{{ sprint.id }}">{{ sprint.name }}</a><br><span class="sprint-period">{{ sprint.period }}</span></td>
+<td>{{ sprint.phase }}</td>
+<td>{{ sprint.goal }}</td>
+<td><span class="sprint-status sprint-status-{{ sprint.status }}">{{ st.label }}</span></td>
+</tr>
+{%- endfor %}
+</tbody>
+</table></div>

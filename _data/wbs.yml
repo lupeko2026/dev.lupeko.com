@@ -1,0 +1,118 @@
+# 마일스톤 & WBS 데이터 — 칸반·로드맵·WBS 표가 모두 이 파일에서 만들어진다.
+# 작업 상태를 바꿀 때는 tasks[].status 값만 고치면 된다 (todo / doing / review / done).
+# 스프린트 상태(sprints[].status)도 같은 값을 쓴다.
+
+statuses:
+  - key: todo
+    label: 예정
+    desc: 아직 시작하지 않은 작업
+  - key: doing
+    label: 진행 중
+    desc: 담당자가 작업하고 있는 상태
+  - key: review
+    label: 검토
+    desc: 작업은 끝났고 종료 조건을 확인하는 중
+  - key: done
+    label: 완료
+    desc: 종료 조건을 확인하고 근거를 남긴 작업
+
+sprints:
+  - id: sprint-1
+    name: Sprint 1
+    period: "12.09 ~ 12.22"
+    status: doing
+    phase: 착수 · 설계 · 개발 기반
+    goal: 저장소와 로컬 인프라를 갖추고, 공공데이터 사용 승인과 상위 설계 초안을 마련한다.
+    exit: 백엔드·프론트엔드가 로컬에서 뜨고, 상위 설계서 초안이 문서 사이트에 올라가 있다.
+    tasks:
+      - id: "1.1"
+        title: 저장소·로컬 인프라 초기화
+        desc: 포트(3500/8500/5442), compose `lupeko`, 백엔드 Dockerfile, 지침 문서를 정리했다.
+        acceptance: 포트·컨테이너 구성·Python 버전·도메인 가드레일 확정
+        status: done
+        link: /docs/devlog.html#2026-12-09
+      - id: "1.2"
+        title: 개발 문서 사이트 뼈대
+        desc: Jekyll(Just the Docs)로 홈·목차·개요·팀·WBS·상위 설계서·개발 일지를 만든다.
+        acceptance: 7개 기본 페이지와 스프린트 칸반이 빌드된다
+        status: doing
+        link: /docs/toc.html
+      - id: "1.3"
+        title: 공공데이터 API 활용 신청
+        desc: 식약처 의약품 제품 허가정보 API, 식품안전나라 건강기능식품 API 인증키를 받는다.
+        acceptance: 두 API 인증키 발급·호출 확인
+        status: todo
+      - id: "1.4"
+        title: 백엔드 기본 틀
+        desc: FastAPI 앱, Alembic 초기화, `lupeko-db` 기동과 `vector` 확장 확인.
+        acceptance: "`docker compose up`으로 API·DB가 함께 뜬다"
+        status: todo
+      - id: "1.5"
+        title: 프론트엔드 프로젝트 생성
+        desc: Next.js 프로젝트를 만들고 백엔드와 연결한다.
+        acceptance: "`next dev -p 3500`에서 API 응답을 화면에 표시"
+        status: todo
+      - id: "1.6"
+        title: 상위 설계서 초안
+        desc: 아키텍처·데이터 흐름·기술 스택을 정리한다.
+        acceptance: 상위 설계서 목록의 각 항목에 초안 작성
+        status: todo
+        link: /docs/deliverables/high-level-design.html
+
+  - id: sprint-2
+    name: Sprint 2
+    period: "12.23 ~ 01.05"
+    status: todo
+    phase: 핵심 기능 MVP — Find · Match · Compare
+    goal: 데이터를 적재하고, 찾기·같은 성분 대안·비교 기능을 웹에서 동작시킨다.
+    exit: 일반의약품·건강기능식품 샘플로 Find → Match → Compare 흐름이 이어진다.
+    tasks:
+      - id: "2.1"
+        title: 의약품·건강기능식품 데이터 적재
+        desc: 허가정보를 수집해 일반의약품·상비약 카테고리, 건기식 기능성 원료를 정리한다.
+        acceptance: MVP 대상 일반의약품 100종 · 건강기능식품 100종 적재
+        status: todo
+      - id: "2.2"
+        title: Find — 제품 검색
+        desc: 제품명으로 찾을 제품을 지정한다.
+        acceptance: 제품명 검색 결과와 상세 정보 표시
+        status: todo
+      - id: "2.3"
+        title: Match — 같은 성분 대안
+        desc: 허가정보 필드(성분·함량·제형 / 기능성 원료·일일 함량)를 비교해 후보를 고른다. LLM은 쓰지 않는다.
+        acceptance: 규칙 기반 매칭 결과와 판정 근거 표시
+        status: todo
+      - id: "2.4"
+        title: Compare — 제품 비교
+        desc: 성분, 함량, 포장단위, 가격(성분량당 가격 포함)을 나란히 보여준다.
+        acceptance: 2개 이상 제품 비교 화면 동작
+        status: todo
+
+  - id: sprint-3
+    name: Sprint 3
+    period: "01.06 ~ 01.20"
+    status: todo
+    phase: Scan · 통합 · MVP 확인
+    goal: 매대 위치 표시를 붙이고 전체 흐름을 점검해 MVP를 확인한다.
+    exit: Find·Match·Compare·Scan 시연이 끝까지 이어지고 도메인 가드레일 점검을 통과한다.
+    tasks:
+      - id: "3.1"
+        title: 비전 인식 실행 형태 결정
+        desc: 웹·네이티브 중 카메라 인식 방식을 정한다.
+        acceptance: 결정 근거를 상위 설계서에 기록
+        status: todo
+      - id: "3.2"
+        title: Scan — 매대 위치 표시
+        desc: 카메라로 매대를 비추면 제품 위치를 표시하고, OCR 함량 판독·바코드로 최종 확인한다.
+        acceptance: 샘플 매대에서 제품 위치 표시
+        status: todo
+      - id: "3.3"
+        title: 통합 테스트·가드레일 점검
+        desc: 전문의약품 제외, 금지 문구('대체 가능' 등), 건기식 기능성 문구를 점검한다.
+        acceptance: 시나리오 테스트 통과 기록
+        status: todo
+      - id: "3.4"
+        title: MVP 확인
+        desc: 시연 시나리오로 MVP를 확인하고 배포 여부를 정한다.
+        acceptance: MVP 확인 결과와 배포 결정 기록
+        status: todo
