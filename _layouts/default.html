@@ -1,0 +1,42 @@
+---
+layout: table_wrappers
+---
+{%- comment -%}
+  just-the-docs 0.12.0의 _layouts/default.html에서 두 가지만 바꿨다.
+  1) 본문 폭을 정하는 클래스(page-wide / page-rail)  2) 오른쪽 "이 페이지에서" 목차(assets/js/site.js가 채움)
+{%- endcomment -%}
+<!DOCTYPE html>
+
+<html lang="{{ site.lang | default: 'en-US' }}">
+{% include head.html %}
+<body class="{% if page.rail %}page-rail{% else %}page-wide{% endif %}">
+  <a class="skip-to-main" href="#main-content">본문으로 건너뛰기</a>
+  {% include icons/icons.html %}
+  {% include components/sidebar.html %}
+  <div class="main" id="top">
+    {% include components/header.html %}
+    <div class="main-content-wrap">
+      {% include components/breadcrumbs.html %}
+      {% if page.rail %}
+      <aside class="rail" aria-label="이 페이지의 목차" hidden><details><summary>이 페이지에서</summary><nav></nav></details></aside>
+      {% endif %}
+      <div id="main-content" class="main-content">
+        <main>
+          {% if site.heading_anchors != false %}
+            {% include vendor/anchor_headings.html html=content beforeHeading="true" anchorBody="<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><use xlink:href=\"#svg-link\"></use></svg>" anchorClass="anchor-heading" anchorAttrs="aria-labelledby=\"%html_id%\"" %}
+          {% else %}
+            {{ content }}
+          {% endif %}
+          {% if page.has_toc != false %}
+            {% include components/children_nav.html %}
+          {% endif %}
+        </main>
+        {% include components/footer.html %}
+      </div>
+    </div>
+    {% if site.search_enabled != false %}
+      {% include components/search_footer.html %}
+    {% endif %}
+  </div>
+</body>
+</html>

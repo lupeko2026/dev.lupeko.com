@@ -1,0 +1,63 @@
+---
+layout: default
+---
+{%- comment -%}
+  개발 일지 화면. 원본(jekyll.md)은 매일 밤 자동으로 덮어써지므로 고치지 않고, 여기서 날짜별로 잘라 다시 배치한다.
+  날짜마다 요약(_data/devlog.yml) → 담당자별 한 일(_data/worklog.yml) → 관련 결정 → 접어 둔 원본 순서로 보여준다.
+{%- endcomment -%}
+{%- assign days = content | split: '<h2 id="한눈에-보는-마일스톤"' | first | split: '<h2 id="20' -%}
+{%- assign start = site.project_period.start | replace: ".", "-" | date: "%s" | divided_by: 86400 -%}
+{%- assign week = "월,화,수,목,금,토,일" | split: "," -%}
+<h1 id="devlog">개발 일지</h1>
+<p class="log-lead">하루에 무엇을 했고 무엇을 정했는지 최근 날짜부터 적습니다. 커밋과 수치까지 남긴 원본 기록은 날짜마다 접어 두었습니다.</p>
+<div class="team log" id="한눈에-보는-마일스톤">
+{% include team-filter.html %}
+{%- for day in days reversed -%}
+{%- if day contains "<h1" -%}{%- continue -%}{%- endif -%}
+{%- assign date = day | slice: 0, 8 | prepend: "20" -%}
+{%- assign body = day | split: "</h2>" | last -%}
+{%- assign sections = body | split: '<h3 id="' -%}
+{%- assign info = site.data.devlog | where: "date", date | first -%}
+{%- assign nth = date | date: "%s" | divided_by: 86400 | minus: start | plus: 1 -%}
+{%- assign w = date | date: "%u" | minus: 1 -%}
+{%- assign short = date | slice: 5, 5 | replace: "-", "." -%}
+{%- assign title = info.title | default: "이날의 기록" -%}
+{%- assign items = site.data.worklog.items | where: "date", date -%}
+<article class="log-day day">
+<div class="log-date"><time datetime="{{ date }}">{{ short }}</time><span>{{ week[w] }}요일, {{ nth }}일째</span></div>
+<div class="log-body">
+<h2 id="{{ date }}" data-toc="{{ short }} {{ title }}">{{ title }}</h2>
+{%- if info.stats %}<p class="log-stats">{{ info.stats }}</p>{% endif %}
+<p class="log-summary">{% if info %}{{ info.summary }}{% else %}{{ sections[0] | split: "</p>" | first | strip_html | strip }}{% endif %}</p>
+{%- if items.size > 0 -%}
+{%- assign groups = items | group_by: "who" -%}
+<div class="log-work">
+{%- for g in groups -%}
+<section data-who="{{ g.name }}">{% include wbs/who.html who=g.name %}<ul>
+{%- for t in g.items -%}
+<li><strong>{{ t.title }}</strong>{% if t.pr %} <span class="log-pr">PR #{{ t.pr }}</span>{% endif %}<span class="log-detail">{{ t.detail }}</span></li>
+{%- endfor -%}
+</ul></section>
+{%- endfor -%}
+</div>
+{%- endif -%}
+{%- if info.cases -%}
+<p class="log-cases"><strong>관련 결정</strong>{% for id in info.cases %}{% assign c = site.data.decisions.cases | where: "id", id | first %}<a href="{% link docs/decisions.md %}#{{ c.id }}">{{ c.title }}</a>{% endfor %}</p>
+{%- endif -%}
+<details class="log-raw"><summary>원본 기록 <span>커밋 목록과 세부 항목 {{ sections.size | minus: 1 }}개</span></summary>
+{%- if info.note %}<p class="log-note">{{ info.note }}</p>{% endif %}
+{{ sections[0] }}
+{%- for s in sections offset: 1 -%}
+{%- assign sid = s | split: '"' | first -%}
+{%- assign open = sid | append: '">' -%}
+{%- assign head = s | split: "</h3>" | first | remove_first: open -%}
+{%- assign drop = open | append: head | append: "</h3>" -%}
+<details class="log-part"><summary><h3 class="no_anchor" id="{{ sid }}">{{ head }}</h3></summary>
+{{ s | remove_first: drop }}
+</details>
+{%- endfor -%}
+</details>
+</div>
+</article>
+{%- endfor -%}
+</div>

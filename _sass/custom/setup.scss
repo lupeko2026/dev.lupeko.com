@@ -1,0 +1,8 @@
+// 테마 변수 중 색이 아닌 것 — 폭과 글꼴. 색은 _sass/color_schemes/lupeko.scss
+$body-font-family: "Pretendard Variable", pretendard, -apple-system, blinkmacsystemfont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+$content-line-height: 1.75;
+$nav-width: 16.5rem;
+$nav-width-md: 15rem;
+$content-width: 70rem;
+$nav-list-item-height: 2.25rem;
+$media-queries: (xs: 20rem, sm: 31.25rem, md: 56rem, lg: 86.5rem, xl: 100rem);

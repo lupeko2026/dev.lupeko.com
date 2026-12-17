@@ -1,0 +1,11 @@
+{%- comment -%} 테마의 메뉴 대신 _data/nav.yml로 그린다. 묶음 이름은 링크가 아니다. {%- endcomment -%}
+<nav aria-label="문서 메뉴" id="site-nav" class="site-nav"><div>
+{%- for g in site.data.nav -%}
+{%- if g.name -%}<p class="nav-group">{{ g.name }}</p>{%- endif -%}
+<ul class="nav-list">
+{%- for p in g.pages -%}
+<li class="nav-list-item"><a href="{{ p.url | relative_url }}" class="nav-list-link{% if p.url == include.url %} active{% endif %}"{% if p.url == include.url %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
+{%- endfor -%}
+</ul>
+{%- endfor -%}
+</div></nav>

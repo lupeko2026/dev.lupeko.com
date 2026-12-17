@@ -1,0 +1,6 @@
+<div class="team-filter" role="group" aria-label="담당자로 좁혀 보기">
+<button type="button" data-who="" aria-pressed="true">전체</button>
+{%- for p in site.data.worklog.people -%}
+<button type="button" class="who-{{ p.key }}" data-who="{{ p.key }}" aria-pressed="false"><strong>{{ p.name }}</strong> {{ p.role }}</button>
+{%- endfor -%}
+</div>

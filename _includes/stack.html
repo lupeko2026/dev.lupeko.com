@@ -1,0 +1,15 @@
+{%- assign cdn = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/" -%}
+<div class="stack">
+{%- for g in site.data.stack.groups -%}
+<section class="stack-group"><h3>{{ g.name }}{% if g.note %} <small>{{ g.note }}</small>{% endif %}</h3><ul>
+{%- for i in g.items -%}
+<li><span class="stack-tile" aria-hidden="true">{% if i.icon %}<i style="--icon:url({{ cdn }}{{ i.icon }}.svg)"></i>{% else %}{{ i.mark }}{% endif %}</span><span>{{ i.name }}{% if i.ver %} {{ i.ver }}{% endif %}</span></li>
+{%- endfor -%}
+</ul></section>
+{%- endfor -%}
+<section class="stack-group stack-planned"><h3>도입 예정</h3><ul>
+{%- for i in site.data.stack.planned -%}
+<li><span class="stack-tile" aria-hidden="true">{% if i.icon %}<i style="--icon:url({{ cdn }}{{ i.icon }}.svg)"></i>{% else %}{{ i.mark }}{% endif %}</span><span>{{ i.name }}<small>{{ i.use }}</small></span></li>
+{%- endfor -%}
+</ul></section>
+</div>

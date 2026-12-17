@@ -5,7 +5,7 @@ baseurl: ""
 lang: ko-KR
 
 theme: just-the-docs
-color_scheme: light
+color_scheme: lupeko
 
 search_enabled: true
 search:
@@ -14,6 +14,11 @@ search:
   button: false
 
 heading_anchors: true
+
+# 개발 일지는 한 줄에 한 문장씩 줄을 바꿔 쓴다 — 그 줄바꿈을 화면에도 살린다
+kramdown:
+  hard_wrap: true
+
 back_to_top: true
 back_to_top_text: "맨 위로"
 
@@ -24,7 +29,12 @@ aux_links_new_tab: true
 
 footer_content: >-
   lupeko 팀 — Find · Match · Compare · Scan 서비스 개발 문서.
-  <a href="/docs/toc.html">전체 문서</a> · <a href="/docs/devlog.html">개발 일지</a>
+  <a href="/docs/decisions.html">기술적 의사결정</a> · <a href="/docs/devlog.html">개발 일지</a>
+
+# 제품 코드 저장소 — 면접 때 공개로 바꾸면 public을 true로. 홈에 '코드 보기' 버튼이 나온다.
+product_repo:
+  url: "https://github.com/lupeko2026/com.lupeko"
+  public: false
 
 # 개발 기간
 project_period:
@@ -38,11 +48,11 @@ defaults:
     values:
       layout: default
   # 개발 일지 원본은 com.lupeko/docs/jekyll.md — 매일 cron이 이 저장소의 jekyll.md를 덮어쓴다.
-  # 그래서 사이드바 순서는 파일이 아니라 여기서 지정한다.
+  # 화면은 _layouts/post.html이 다시 배치한다(파일의 layout: post).
   - scope:
       path: "jekyll.md"
     values:
-      nav_order: 7
+      rail: true
 
 exclude:
   - CLAUDE.md

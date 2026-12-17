@@ -1,0 +1,44 @@
+# 기술 스택 — 홈과 프로젝트 개요에 나온다. 의존성 파일에 실제로 있는 것만 groups에 적고, 아직 쓰지 않는 것은 planned에 적는다.
+# icon: simple-icons 이름(아이콘이 없으면 mark에 글자)
+groups:
+  - name: 웹
+    note: 기반 완료
+    items:
+      - {name: Next.js, ver: "16", icon: nextdotjs}
+      - {name: React, ver: "19", icon: react}
+      - {name: TypeScript, icon: typescript}
+      - {name: Tailwind CSS, ver: "4", icon: tailwindcss}
+      - {name: TanStack Query, icon: reactquery}
+      - {name: OpenAPI 타입 생성, icon: openapiinitiative}
+  - name: 백엔드
+    items:
+      - {name: Python, ver: "3.12", icon: python}
+      - {name: FastAPI, icon: fastapi}
+      - {name: Pydantic, icon: pydantic}
+      - {name: SQLAlchemy, ver: "2.1", icon: sqlalchemy}
+      - {name: Alembic, mark: ALB}
+      - {name: PostgreSQL, ver: "17", icon: postgresql}
+  - name: 인프라와 문서
+    items:
+      - {name: Docker, icon: docker}
+      - {name: GitHub, icon: github}
+      - {name: GitHub Actions, icon: githubactions}
+      - {name: Jekyll, icon: jekyll}
+  - name: 테스트와 품질
+    items:
+      - {name: pytest, icon: pytest}
+      - {name: Vitest, icon: vitest}
+      - {name: ESLint, icon: eslint}
+  - name: AI 개발 도구
+    items:
+      - {name: Claude Code, icon: claude}
+      - {name: Codex, icon: openai}
+      - {name: Gemini, icon: googlegemini}
+planned:
+  - {name: pgvector, use: 매대 사진 비교, mark: pgv}
+  - {name: Flutter, use: Android 앱 화면, icon: flutter}
+  - {name: Kotlin, use: 카메라와 추론, icon: kotlin}
+  - {name: LiteRT, use: 기기 안 추론, mark: LRT}
+  - {name: ML Kit, use: 글자와 바코드 판독, mark: MLK}
+  - {name: Vercel, use: 웹 배포, icon: vercel}
+  - {name: Cloudflare Tunnel, use: API 공개, icon: cloudflare}

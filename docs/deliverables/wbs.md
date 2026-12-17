@@ -1,6 +1,5 @@
 ---
 title: 마일스톤 & WBS
-nav_order: 5
 ---
 
 # 마일스톤 & WBS
@@ -25,6 +24,8 @@ nav_order: 5
 {% include wbs/legend.html %}
 
 ## 스프린트 목표와 칸반
+
+Sprint 2의 데이터 적재와 검색, 같은 성분 API는 예정보다 먼저 시작했습니다. 작업별 기록은 [팀 칸반]({% link docs/deliverables/team-board.md %})에 있습니다.
 
 {% include wbs/kanban.html %}
 

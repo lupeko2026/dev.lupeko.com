@@ -1,0 +1,16 @@
+# 왼쪽 메뉴. 순서와 묶음은 여기서만 정한다(페이지의 nav_order는 쓰지 않는다).
+- pages:
+    - {title: 홈, url: /}
+    - {title: 프로젝트 개요, url: /docs/overview.html}
+- name: 과정
+  pages:
+    - {title: 기술적 의사결정, url: /docs/decisions.html}
+    - {title: 개발 일지, url: /docs/devlog.html}
+    - {title: 팀 칸반, url: /docs/deliverables/team-board.html}
+    - {title: 마일스톤 & WBS, url: /docs/deliverables/wbs.html}
+- name: 설계
+  pages:
+    - {title: 시스템 구성, url: /docs/design/architecture.html}
+    - {title: 데이터와 ERD, url: /docs/design/data.html}
+    - {title: 성분 비교 규칙, url: /docs/design/matching.html}
+    - {title: API, url: /docs/design/api.html}

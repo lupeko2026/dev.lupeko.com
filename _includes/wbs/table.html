@@ -1,5 +1,5 @@
 {%- assign wbs = site.data.wbs -%}
-<div class="table-wrapper"><table class="wbs-table">
+<table class="wbs-table">
 <thead><tr><th>WBS</th><th>작업 · 산출물</th><th>스프린트</th><th>상태</th><th>종료 조건</th></tr></thead>
 <tbody>
 {%- for sprint in wbs.sprints -%}
@@ -15,4 +15,4 @@
 {%- endfor -%}
 {%- endfor %}
 </tbody>
-</table></div>
+</table>

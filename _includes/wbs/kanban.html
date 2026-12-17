@@ -24,6 +24,9 @@
 <article class="sprint-card" id="wbs-{{ task.id | replace: '.', '-' }}">
 <p class="sprint-task-id">WBS {{ task.id }}</p>
 <h5>{{ task.title }}</h5>
+{%- if task.who %}
+<p class="card-meta">{% for w in task.who %}{% include wbs/who.html who=w %}{% endfor %}</p>
+{%- endif %}
 <p>{% include wbs/inline.html text=task.desc %}</p>
 <p class="sprint-acceptance"><strong>종료 조건:</strong> {% include wbs/inline.html text=task.acceptance %}</p>
 {%- if task.link %}

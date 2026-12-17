@@ -1,8 +1,8 @@
-<div class="table-wrapper"><table>
+<table>
 <thead><tr><th>상태</th><th>뜻</th></tr></thead>
 <tbody>
 {%- for s in site.data.wbs.statuses %}
 <tr><td><span class="sprint-status sprint-status-{{ s.key }}">{{ s.label }}</span></td><td>{{ s.desc }}</td></tr>
 {%- endfor %}
 </tbody>
-</table></div>
+</table>
